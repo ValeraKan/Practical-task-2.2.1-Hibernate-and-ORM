@@ -33,6 +33,7 @@ public class MainApp {
 
         User user = userService.getUserByCar("BMW", 5);
         System.out.println("Владелец BMW: " + user.getFirstName() + " " + user.getLastName());
+//        userService.cleanUsersTable();
         context.close();
     }
 }

@@ -1,12 +1,15 @@
 package hiber.dao;
 
+
 import hiber.model.User;
+
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import javax.persistence.Query;
 import javax.persistence.TypedQuery;
+import javax.transaction.Transactional;
 import java.util.List;
 
 @Repository
@@ -34,5 +37,14 @@ public class UserDaoImp implements UserDao {
         query.setParameter("model", model);
         query.setParameter("series", series);
         return (User) query.getSingleResult();
+    }
+
+    @Override
+    @Transactional
+    public void cleanUsersTable() {
+        sessionFactory.getCurrentSession()
+                .createQuery("DELETE FROM User")
+                .executeUpdate();
+        System.out.println("Таблица users очищена.");
     }
 }

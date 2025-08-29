@@ -9,5 +9,7 @@ public interface UserDao {
 
     List<User> listUsers();
 
+    void cleanUsersTable();
+
     User getUserByCar(String model, int series);
 }
